@@ -95,10 +95,10 @@ static DWORD WINAPI Worker(LPVOID) {
     // 1. Download test — time-based, large file, grace period
     g_prog = 0;
     if (hs && g_run) {
-        HINTERNET hc = WinHttpConnect(hs, L"speed.nuaa.edu.cn", INTERNET_DEFAULT_HTTPS_PORT, 0);
+        HINTERNET hc = WinHttpConnect(hs, L"speed.cloudflare.com", INTERNET_DEFAULT_HTTPS_PORT, 0);
         if (hc) {
             HINTERNET hr = WinHttpOpenRequest(hc, L"GET",
-                L"/backend/garbage.php?ckSize=400", NULL, NULL, NULL, WINHTTP_FLAG_SECURE);
+                L"/__down?bytes=25000000", NULL, NULL, NULL, WINHTTP_FLAG_SECURE);
             if (hr) {
                 BOOL ok = WinHttpSendRequest(hr, WINHTTP_NO_ADDITIONAL_HEADERS, 0, NULL, 0, 0, 0);
                 if (ok) ok = WinHttpReceiveResponse(hr, NULL);
@@ -144,10 +144,10 @@ static DWORD WINAPI Worker(LPVOID) {
 
     // 2. Upload test — time-based, 20MB POST
     if (hs && g_run) {
-        HINTERNET hc = WinHttpConnect(hs, L"speed.nuaa.edu.cn", INTERNET_DEFAULT_HTTPS_PORT, 0);
+        HINTERNET hc = WinHttpConnect(hs, L"speed.cloudflare.com", INTERNET_DEFAULT_HTTPS_PORT, 0);
         if (hc) {
             HINTERNET hr = WinHttpOpenRequest(hc, L"POST",
-                L"/backend/empty.php", NULL, NULL, NULL, WINHTTP_FLAG_SECURE);
+                L"/__up", NULL, NULL, NULL, WINHTTP_FLAG_SECURE);
             if (hr) {
                 constexpr DWORD UL_TOTAL = 20 * 1024 * 1024;
                 DWORD blk = 65536;
@@ -313,7 +313,7 @@ static void Draw(HDC dc) {
     const wchar_t* info;
     if (!g_dlOK) info = L"\u25B6 下载测试中...";
     else if (!g_upOK) info = L"\u25B6 上传测试中...";
-    else info = L"南京航空航天大学5G测速网站";
+    else info = L"Cloudflare 网络测速";
     TextOutW(dc, 12, kStatY, info, (int)wcslen(info));
 
     // Progress bar

@@ -112,4 +112,4 @@ build.bat
 
 ## 免责声明
 
-测速功能使用南京航空航天大学（NUAA）公开测速服务 `speed.nuaa.edu.cn`，仅用于个人网络性能测试，请勿滥用。
+测速功能使用 Cloudflare 公开测速服务 `speed.cloudflare.com`，仅用于个人网络性能测试。

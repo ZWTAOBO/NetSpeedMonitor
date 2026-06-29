@@ -2,5 +2,7 @@
 Build
 NetSpeedMonitor.exe
 *.aps
+*.obj
 *.user
 SpeedTest.exe
+release.md

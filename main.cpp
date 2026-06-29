@@ -65,7 +65,6 @@ void ShowTrayContextMenu(HWND hwnd) {
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(menu, MF_STRING | (s.autoStart ? MF_CHECKED : 0), 1002, L"开机自启");
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
-    AppendMenuW(menu, MF_STRING, 1006, L"网络测速");
     AppendMenuW(menu, MF_STRING, 1007, L"更多工具");
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(menu, MF_STRING, 1003, L"设置");
@@ -101,17 +100,6 @@ void ShowTrayContextMenu(HWND hwnd) {
         s.clickThrough = !s.clickThrough;
         g_floatWnd.SetClickThrough(s.clickThrough);
         s.Save();
-        break;
-    }
-    case 1006: { // Speed test — launch standalone tool
-        wchar_t path[MAX_PATH];
-        GetModuleFileNameW(nullptr, path, MAX_PATH);
-        wchar_t* sep = wcsrchr(path, L'\\');
-        if (sep) {
-            *(sep + 1) = 0;
-            wcscat_s(path, L"SpeedTest.exe");
-            ShellExecuteW(nullptr, L"open", path, nullptr, nullptr, SW_SHOWNOACTIVATE);
-        }
         break;
     }
     case 1007: // More tools — open external URL
