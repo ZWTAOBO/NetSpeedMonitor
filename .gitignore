@@ -1,2 +1,6 @@
 .vs
 Build
+NetSpeedMonitor.exe
+*.aps
+*.user
+SpeedTest.exe
